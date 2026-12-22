@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "packageName": "@superdoc/docx-engine",
+  "distPrefix": "dist-cdn",
+  "moduleRelativePath": "docx-engine.es.js",
+  "styleRelativePath": "style.css",
+  "documentEngine": "typed",
+  "domWorkerRelativePath": "assets/dom-worker-entry-jmCbtxwg.js",
+  "reviewWorkerRelativePath": "assets/review-index-worker-entry-DdeOhWcA.js",
+  "generatedAt": "2026-12-16T07:02:49.000Z",
+  "protection": {
+    "schema": "sd-docx-engine-obfuscation/v1",
+    "tool": "javascript-obfuscator@5.4.7",
+    "optionsSha256": "54108f3ec77300d712ce5658dfcd6bd38df7af2d6e7556cf42e6f3ae32c69df4",
+    "obfuscatedSetSha256": "a4483b350264b979bba771913abbf227a0047afe1155a91cff50c2563096bb2d",
+    "entryCount": 5
+  },
+  "files": [
+    {
+      "path": "DOCX-ENGINE-LICENSE.md",
+      "sha256": "cb750acaec9e1fa7b106d326d0a7db0f3811c022048b09affc73842258419172",
+      "sizeBytes": 23717,
+      "contentType": "application/octet-stream"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "06cf72094a4114548a78d37c9e14d5ebbd3594347db3b05d97878a5ca6a1139a",
+      "sizeBytes": 1207,
+      "contentType": "application/octet-stream"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES",
+      "sha256": "fe66a11848aafbab4e93adf7cb29eb46c777f97a1bc5550d67cb09cb901b3004",
+      "sizeBytes": 165400,
+      "contentType": "application/octet-stream"
+    },
+    {
+      "path": "assets/docx-zip-worker-BGdubABe.js",
+      "sha256": "f7d20ab34c08685da7f0bfc7579c42f7d002f68e1e9125f97694f079d9e16807",
+      "sizeBytes": 775263,
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/dom-worker-entry-jmCbtxwg.js",
+      "sha256": "5c0cf4216aaa2c699a9b1dfc11ffd02a77438e2cef95782a2f29adf7e7973349",
+      "sizeBytes": 374,
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/review-index-worker-entry-DdeOhWcA.js",
+      "sha256": "dabe05621cf85f7ab861b85b5f6ab9bd678bb6f8e0df316e64960d87080faa17",
+      "sizeBytes": 980433,
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/woff2-decoder-worker-entry-E5LWi0RX.js",
+      "sha256": "ba233a666c5b041e2ba3e10e87abcdf36cda3a0241a394e7e7d13863a1eeb780",
+      "sizeBytes": 116341,
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "docx-engine.es.js",
+      "sha256": "783a373c9f9c2d1befc8661655a051148995ef2d8c6a05271d3d9a211ae3253b",
+      "sizeBytes": 23645905,
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "style.css",
+      "sha256": "d0824a18aadee31f33d76f714ff88f1efa73cb2bc5a17f606ad327e76d526829",
+      "sizeBytes": 55398,
+      "contentType": "text/css; charset=utf-8"
+    }
+  ]
+}

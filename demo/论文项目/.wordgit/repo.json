@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-17T09:29:18.817Z",
+  "files": {
+    "开题报告.docx": {
+      "addedAt": "2026-12-14T07:29:19.307Z",
+      "deletedAt": null,
+      "history": [
+        {
+          "id": "f7f83df",
+          "seq": 1,
+          "ts": "2026-12-14T07:29:19.307Z",
+          "type": "import",
+          "message": "初始版本",
+          "objectHash": "73d4ecd1e127211c79af4f93847dfbac66b07f121b7e33a972881b209a3e201b",
+          "rawHash": "73d4ecd1e127211c79af4f93847dfbac66b07f121b7e33a972881b209a3e201b",
+          "parentId": null,
+          "semanticSig": "386ff3257e77a28edef6c6a0433553a423851d4670ce13ece40e0e21058833f3",
+          "layoutSig": "ed791d3e2f3af82a88a8656895093c688f5a6c85bdff739d3a7c740119efd489",
+          "contentSig": "539e158e8163c936b7c989ee2f7b7d71c2523c31588f49e5a5d85743982664fa",
+          "summary": {
+            "addedChars": 192,
+            "removedChars": 0,
+            "paragraphsAdded": 9,
+            "paragraphsRemoved": 0,
+            "paragraphsModified": 0,
+            "tablesAdded": 0,
+            "tablesRemoved": 0,
+            "tablesModified": 0,
+            "styleOnlyChanges": 0
+          },
+          "formatOnly": false,
+          "meta": {
+            "wordCount": 169,
+            "charCount": 192,
+            "paragraphCount": 9,
+            "tableCount": 0,
+            "headingCount": 3,
+            "imageCount": 0,
+            "charCountWithSpaces": 200
+          },
+          "size": 37669
+        },
+        {
+          "id": "9d669c2",
+          "seq": 2,
+          "ts": "2026-12-16T11:29:19.307Z",
+          "type": "checkpoint",
+          "message": "补充研究内容与可制造性约束",
+          "objectHash": "7c69d3fb6363456b8b1d152c099b31d71d41159dfe4a698fccfe2f716a76aaaf",
+          "rawHash": "7c69d3fb6363456b8b1d152c099b31d71d41159dfe4a698fccfe2f716a76aaaf",
+          "parentId": "f7f83df",
+          "semanticSig": "0510f3f70bc338155a1b68d1dc64a94dff40c8898e672553f8deecc7206009de",
+          "layoutSig": "e1f996623b220122dd0a00ad872651b5cb9b3ec8d92b6b61b669a758b822ffeb",
+          "contentSig": "cd1d935f6ad00741594b904bbea8638b5b75a435c152e78076af938587eb7f35",
+          "summary": {
+            "addedChars": 69,
+            "removedChars": 0,
+            "paragraphsAdded": 1,
+            "paragraphsRemoved": 0,
+            "paragraphsModified": 3,
+            "tablesAdded": 0,
+            "tablesRemoved": 0,
+            "tablesModified": 0,
+            "styleOnlyChanges": 0
+          },
+          "formatOnly": false,
+          "meta": {
+            "wordCount": 226,
+            "charCount": 261,
+            "paragraphCount": 10,
+            "tableCount": 0,
+            "headingCount": 3,
+            "imageCount": 0,
+            "charCountWithSpaces": 271
+          },
+          "size": 37790
+        }
+      ]
+    },
+    "第三章_轻量化结构设计.docx": {
+      "addedAt": "2026-12-16T01:29:19.307Z",
+      "deletedAt": null,
+      "history": [
+        {
+          "id": "99768b2",
+          "seq": 1,
+          "ts": "2026-12-16T01:29:19.307Z",
+          "type": "import",
+          "message": "初始版本",
+          "objectHash": "fb0386b59be7b43113bd6084ee51c64104a620a6ed667e5e4f4faaf07f9f18b9",
+          "rawHash": "fb0386b59be7b43113bd6084ee51c64104a620a6ed667e5e4f4faaf07f9f18b9",
+          "parentId": null,
+          "semanticSig": "ddc03829182b9b589e9aa7b1b0692b3713286a8fdd76daa96ec7524ee7247429",
+          "layoutSig": "3879b49b305a2a7ebbbe89be1f1086d99a5b63152792244ce0a9b3000ac9e3a0",
+          "contentSig": "e5f6ba18958af86278ab117f81d7d38ce272a8a2828f43752802faebbe93d374",
+          "summary": {
+            "addedChars": 136,
+            "removedChars": 0,
+            "paragraphsAdded": 7,
+            "paragraphsRemoved": 0,
+            "paragraphsModified": 0,
+            "tablesAdded": 1,
+            "tablesRemoved": 0,
+            "tablesModified": 0,
+            "styleOnlyChanges": 0
+          },
+          "formatOnly": false,
+          "meta": {
+            "wordCount": 125,
+            "charCount": 136,
+            "paragraphCount": 7,
+            "tableCount": 1,
+            "headingCount": 2,
+            "imageCount": 0,
+            "charCountWithSpaces": 146
+          },
+          "size": 38213
+        },
+        {
+          "id": "3ea7f28",
+          "seq": 2,
+          "ts": "2026-12-17T06:09:19.307Z",
+          "type": "checkpoint",
+          "message": "完成引言与实验数据修改",
+          "objectHash": "c3acb2f33f45a879ae5d60696bfa8ae124b37fa8a97f02ddf97ccae409a7da5d",
+          "rawHash": "c3acb2f33f45a879ae5d60696bfa8ae124b37fa8a97f02ddf97ccae409a7da5d",
+          "parentId": "99768b2",
+          "semanticSig": "77dd1d980015294b263e06b840406ff4f6a54ccb64af6f4db5e3dd4e60c319be",
+          "layoutSig": "201c1ee604f9a24c39a06012063ae7442e015fc96818511a6c6b7afde0e8b02e",
+          "contentSig": "fec15a44a2be2dffbd47066e82a59d2bbeb1f756b86c7065c821e4bef43cd708",
+          "summary": {
+            "addedChars": 37,
+            "removedChars": 4,
+            "paragraphsAdded": 1,
+            "paragraphsRemoved": 0,
+            "paragraphsModified": 1,
+            "tablesAdded": 0,
+            "tablesRemoved": 0,
+            "tablesModified": 1,
+            "styleOnlyChanges": 0
+          },
+          "formatOnly": false,
+          "meta": {
+            "wordCount": 154,
+            "charCount": 169,
+            "paragraphCount": 8,
+            "tableCount": 1,
+            "headingCount": 2,
+            "imageCount": 0,
+            "charCountWithSpaces": 180
+          },
+          "size": 38286
+        },
+        {
+          "id": "d3cce9a",
+          "seq": 3,
+          "ts": "2026-12-17T09:11:19.307Z",
+          "type": "auto",
+          "message": "自动保存 · +43 −0 字 · 新增 2 段 · 修改 1 表",
+          "objectHash": "52e7cf2159c88893895bd4869ddfd1e6d619378fcf77dc6fc29c490b014f34a6",
+          "rawHash": "52e7cf2159c88893895bd4869ddfd1e6d619378fcf77dc6fc29c490b014f34a6",
+          "parentId": "3ea7f28",
+          "semanticSig": "3b5a1d7d96af43921f01d4d718d49d17c55e907f0e9eda0042724cadc67053f6",
+          "layoutSig": "9fb929608c72494d5a0f5aa14a3e74e075a7917c024d88ff60586bced572ad5d",
+          "contentSig": "1149802de1b0fc00fcaea8d8fb682a621798688efa0c9ad5db5b6f951501136b",
+          "summary": {
+            "addedChars": 43,
+            "removedChars": 0,
+            "paragraphsAdded": 2,
+            "paragraphsRemoved": 0,
+            "paragraphsModified": 0,
+            "tablesAdded": 0,
+            "tablesRemoved": 0,
+            "tablesModified": 1,
+            "styleOnlyChanges": 0
+          },
+          "formatOnly": false,
+          "meta": {
+            "wordCount": 194,
+            "charCount": 212,
+            "paragraphCount": 10,
+            "tableCount": 1,
+            "headingCount": 3,
+            "imageCount": 0,
+            "charCountWithSpaces": 226
+          },
+          "size": 38358
+        },
+        {
+          "id": "430f05c",
+          "seq": 4,
+          "ts": "2026-12-17T09:27:19.307Z",
+          "type": "checkpoint",
+          "message": "按导师意见润色结论",
+          "objectHash": "c77d0e2ad55446c5ffe5532c445347958d346fc386b816f614497b56a429e92c",
+          "rawHash": "c77d0e2ad55446c5ffe5532c445347958d346fc386b816f614497b56a429e92c",
+          "parentId": "d3cce9a",
+          "semanticSig": "c80e47aa0698b428071e17417935d6c53fae808b12991652b06012c80da3ad59",
+          "layoutSig": "5ca4d6d196bba2c1eff38a127195c31de11922accff5f0af95a2d4a6f67eee90",
+          "contentSig": "621704776fd035083090a8b8100d7f82ed04d43f143b984d5a377511e01bd240",
+          "summary": {
+            "addedChars": 26,
+            "removedChars": 8,
+            "paragraphsAdded": 0,
+            "paragraphsRemoved": 0,
+            "paragraphsModified": 1,
+            "tablesAdded": 0,
+            "tablesRemoved": 0,
+            "tablesModified": 0,
+            "styleOnlyChanges": 0
+          },
+          "formatOnly": false,
+          "meta": {
+            "wordCount": 209,
+            "charCount": 230,
+            "paragraphCount": 10,
+            "tableCount": 1,
+            "headingCount": 3,
+            "imageCount": 0,
+            "charCountWithSpaces": 245
+          },
+          "size": 38391
+        }
+      ]
+    },
+    "附件/答辩提纲.docx": {
+      "addedAt": "2026-12-12T09:29:19.307Z",
+      "deletedAt": null,
+      "history": [
+        {
+          "id": "ef06439",
+          "seq": 1,
+          "ts": "2026-12-12T09:29:19.307Z",
+          "type": "import",
+          "message": "初始版本",
+          "objectHash": "5b53b82b33fa864c4320274c1f23d8bb49dccaab718a020baea806d8a2d3f5bf",
+          "rawHash": "5b53b82b33fa864c4320274c1f23d8bb49dccaab718a020baea806d8a2d3f5bf",
+          "parentId": null,
+          "semanticSig": "2b51672cc7ce589c4d56ca97e40937ffdc315af76e5c87d59699652553357af2",
+          "layoutSig": "c6adc43ef14ee122e806d356bf7630fbe36316a54cd591cdf8c4cbab0bba570f",
+          "contentSig": "cfaa5441621bd4426016f7882ec51eb6677115ba7e4b51c221b3b1a30e6cdab3",
+          "summary": {
+            "addedChars": 160,
+            "removedChars": 0,
+            "paragraphsAdded": 12,
+            "paragraphsRemoved": 0,
+            "paragraphsModified": 0,
+            "tablesAdded": 0,
+            "tablesRemoved": 0,
+            "tablesModified": 0,
+            "styleOnlyChanges": 0
+          },
+          "formatOnly": false,
+          "meta": {
+            "wordCount": 138,
+            "charCount": 160,
+            "paragraphCount": 12,
+            "tableCount": 0,
+            "headingCount": 4,
+            "imageCount": 0,
+            "charCountWithSpaces": 166
+          },
+          "size": 37651
+        }
+      ]
+    }
+  }
+}
