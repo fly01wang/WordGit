@@ -23,12 +23,12 @@
 
 ## 下载安装
 
-前往 [GitHub Releases](https://github.com/fly01wang/WordGit/releases/latest) 下载最新版本（当前第一版为 `v1.0.0`）：
+前往 [GitHub Releases](https://github.com/fly01wang/WordGit/releases/latest) 下载最新版本（当前最新为 `v1.0.1`）：
 
 | 方式 | 发布文件 | 说明 |
 | --- | --- | --- |
-| 安装版 | `WordGit-Setup-1.0.0.exe` | 双击安装，可更改安装目录，自动创建桌面和开始菜单快捷方式 |
-| 便携版 | `WordGit-Portable-1.0.0.exe` | 免安装，单文件直接运行 |
+| 安装版 | `WordGit-Setup-1.0.1.exe` | 双击安装，可更改安装目录，自动创建桌面和开始菜单快捷方式 |
+| 便携版 | `WordGit-Portable-1.0.1.exe` | 免安装，单文件直接运行 |
 
 > 程序目前未做数字签名，Windows 可能弹出“已保护你的电脑”提示，点「更多信息 → 仍要运行」即可。
 

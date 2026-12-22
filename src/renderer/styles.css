@@ -1541,7 +1541,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   position: relative;
   flex: 1;
   min-height: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   background: #e9e6de;
 }
 .editor-doc-host > div { height: 100%; }
