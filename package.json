@@ -1,6 +1,6 @@
 {
   "name": "wordgit",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "WordGit — 像 Git 一样管理 Word 文档的本地版本历史与逐字差异",
   "main": "src/main/main.js",
   "author": "WordGit",

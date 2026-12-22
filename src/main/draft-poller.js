@@ -18,10 +18,39 @@ using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
 
 public static class WordGitRot {
+    [StructLayout(LayoutKind.Sequential)]
+    struct POINT { public int X; public int Y; }
+
     [DllImport("ole32.dll", PreserveSig = false)]
     static extern void GetRunningObjectTable(int reserved, out IRunningObjectTable prot);
     [DllImport("ole32.dll", PreserveSig = false)]
     static extern void CreateBindCtx(int reserved, out IBindCtx ppbc);
+    [DllImport("user32.dll")]
+    static extern bool GetCursorPos(out POINT lpPoint);
+    [DllImport("user32.dll")]
+    static extern IntPtr WindowFromPoint(POINT point);
+    [DllImport("user32.dll")]
+    static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
+
+    // True when the mouse pointer is hovering over a Microsoft Word window.
+    // The bridge skips COM polling in that case so Word's UI thread is never
+    // interrupted while the user points at or works inside Word.
+    public static bool IsCursorOverWord() {
+        try {
+            POINT p;
+            if (!GetCursorPos(out p)) return false;
+            IntPtr h = WindowFromPoint(p);
+            if (h == IntPtr.Zero) return false;
+            uint pid;
+            GetWindowThreadProcessId(h, out pid);
+            if (pid == 0) return false;
+            using (var proc = System.Diagnostics.Process.GetProcessById((int)pid)) {
+                return string.Equals(proc.ProcessName, "WINWORD", StringComparison.OrdinalIgnoreCase);
+            }
+        } catch {
+            return false;
+        }
+    }
 
     public static List<object> Documents() {
         var result = new List<object>();
@@ -134,6 +163,12 @@ while ($true) {
     if (-not $folder) {
       $result.ok = $true
       $result.docs = @()
+    } elseif ([WordGitRot]::IsCursorOverWord()) {
+      # Pointer is over Word: skip all Word COM calls this cycle. The previous
+      # draft stays visible in the renderer instead of making Word show a busy cursor.
+      $result.ok = $true
+      $result.skipped = $true
+      $result.docs = @()
     } else {
       $prefix = $folder + '\'
       $seen = @{}
@@ -159,14 +194,19 @@ while ($true) {
         } catch {}
       }
 
-      foreach ($doc in [WordGitRot]::Documents()) { & $addDoc $doc }
+      $rotDocs = @([WordGitRot]::Documents())
+      foreach ($doc in $rotDocs) { & $addDoc $doc }
 
       # Fallback for setups where a document is exposed only through the active
-      # application object rather than the running object table.
-      try {
-        $word = [Runtime.InteropServices.Marshal]::GetActiveObject('Word.Application')
-        foreach ($doc in $word.Documents) { & $addDoc $doc }
-      } catch {}
+      # application object rather than the running object table. Only use it when
+      # the ROT returned nothing at all: enumerating $word.Documents on every poll
+      # forces extra cross-process calls into Word's UI thread.
+      if ($rotDocs.Count -eq 0) {
+        try {
+          $word = [Runtime.InteropServices.Marshal]::GetActiveObject('Word.Application')
+          foreach ($doc in $word.Documents) { & $addDoc $doc }
+        } catch {}
+      }
 
       $result.ok = $true
       $result.docs = $docs
@@ -198,6 +238,8 @@ class DraftPoller extends EventEmitter {
     this.intervalMs = options.intervalMs || 1600;
     this.timeoutMs = options.timeoutMs || 9000;
     this.getWorkspaceFolder = options.getWorkspaceFolder || (() => null);
+    this.isActive = options.isActive || (() => true);
+    this.suspended = false;
     this.stopped = true;
     this._ready = false;
     this.child = null;
@@ -210,6 +252,30 @@ class DraftPoller extends EventEmitter {
     this._syncQueue = [];
     this._syncCurrent = null;
     this._syncTimer = null;
+  }
+
+  _isActiveNow() {
+    try { return this.isActive() !== false; } catch (_) { return true; }
+  }
+
+  // Pause Word COM polling while the user is working in Word (or any other
+  // window). Every cross-process COM call runs on Word's UI thread; polling
+  // WordOpenXML while the pointer is over Word makes Windows flicker the
+  // busy cursor. Resume with an immediate refresh when the app becomes active.
+  refreshActivity() {
+    if (this.stopped) return;
+    if (this._isActiveNow()) {
+      if (this.suspended) {
+        this.suspended = false;
+        if (this.child && this._ready && !this.inFlight && !this.nextTimer) {
+          this._scheduleNext(60);
+        }
+      }
+    } else {
+      this.suspended = true;
+      if (this.nextTimer) clearTimeout(this.nextTimer);
+      this.nextTimer = null;
+    }
   }
 
   _cancelSync(message) {
@@ -271,6 +337,7 @@ class DraftPoller extends EventEmitter {
 
   stop() {
     this.stopped = true;
+    this.suspended = false;
     this._clearTimers();
     this._cancelSync('Word 连接已关闭');
     if (this.rl) {
@@ -401,6 +468,10 @@ class DraftPoller extends EventEmitter {
       if (this.hardTimer) clearTimeout(this.hardTimer);
       this.hardTimer = null;
       if (msg.ok) {
+        if (msg.skipped) {
+          this._scheduleNext(this.intervalMs);
+          return;
+        }
         const docs = Array.isArray(msg.docs) ? msg.docs : [];
         this._emitStatus(true, docs.length ? `正在实时跟踪 ${docs.length} 个打开的文档` : '已连接 Word，打开工作区文档即可追踪草稿');
         this.emit('docs', docs);
@@ -424,6 +495,12 @@ class DraftPoller extends EventEmitter {
   _scheduleNext(delay) {
     if (this.stopped) return;
     if (this.nextTimer) clearTimeout(this.nextTimer);
+    this.nextTimer = null;
+    if (!this._isActiveNow()) {
+      this.suspended = true;
+      return;
+    }
+    this.suspended = false;
     this.nextTimer = setTimeout(() => {
       this.nextTimer = null;
       this._poll();
@@ -431,7 +508,11 @@ class DraftPoller extends EventEmitter {
   }
 
   _poll() {
-    if (this.stopped || !this.child || this.inFlight) return;
+    if (this.stopped || this.suspended || !this.child || this.inFlight) return;
+    if (!this._isActiveNow()) {
+      this.suspended = true;
+      return;
+    }
     let folder = '';
     try { folder = this.getWorkspaceFolder() || ''; } catch (_) { folder = ''; }
     const token = folder ? Buffer.from(String(folder), 'utf8').toString('base64') : '';

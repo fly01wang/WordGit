@@ -145,11 +145,26 @@ async function syncDocToWord(absPath, tempPath) {
   }
 }
 
+function isWordPollingActive() {
+  const win = mainWindow;
+  if (!win || win.isDestroyed()) return false;
+  try {
+    return win.isVisible() && !win.isMinimized() && win.isFocused();
+  } catch (_) {
+    return false;
+  }
+}
+
+function refreshPollerActivity() {
+  if (poller) poller.refreshActivity();
+}
+
 function setupPoller() {
   poller = new DraftPoller({
     intervalMs: 1600,
     timeoutMs: 9000,
     getWorkspaceFolder: () => currentFolder,
+    isActive: isWordPollingActive,
   });
   poller.on('status', status => {
     if (!settings.liveDraftsEnabled) return;
@@ -287,6 +302,9 @@ function createWindow() {
   });
   mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   mainWindow.webContents.on('will-navigate', (event) => event.preventDefault());
+  for (const evt of ['focus', 'blur', 'show', 'hide', 'minimize', 'restore', 'move', 'resize']) {
+    mainWindow.on(evt, refreshPollerActivity);
+  }
   if (process.env.WORDGIT_DEBUG) {
     mainWindow.webContents.on('console-message', (_e, level, message, line, sourceId) => {
       console.log('[renderer]', level, message, sourceId, line);
